@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 12,
+  "summary": "Dashboard-based environmental health monitoring system for water quality: supports data input, computes Water Quality Index (WQI) trends, assesses potential disease risks, and delivers timely alerts.",
+  "architectural_notes": [
+    "WQI computation will use a custom formula (parameters: pH, turbidity, dissolved oxygen, nitrate, temperature, total coliform) with standard ranges/weights aligned to CPCB/WHO guidance.",
+    "Disease risk assessment will be rule-based using fixed (non-user-configurable) thresholds producing Low/Moderate/High risk levels (at least for initial version).",
+    "System is single-user for now; no authentication or separate per-user datasets required.",
+    "A dedicated Methodology page documents the WQI computation approach and inputs used for transparency to users."
+  ],
+  "known_issues": [
+    "Generated image assets do not match the originally specified required filenames/dimensions (e.g., dashboard hero is dashboard-hero.dim_1600x500.png instead of wqi-hero.dim_1600x900.png; icons provided as alerts-icons.dim_256x256.png instead of wqi-icons.dim_512x512.png)."
+  ],
+  "isFixRequest": false,
+  "generatedImages": [
+    {
+      "filename": "frontend/public/assets/generated/alerts-icons.dim_256x256.png",
+      "description": "Generated alert-related icon asset (icons sprite/image) for alerts UI.",
+      "targetWidth": 256,
+      "targetHeight": 256
+    },
+    {
+      "filename": "frontend/public/assets/generated/dashboard-hero.dim_1600x500.png",
+      "description": "Generated dashboard hero illustration used in the UI.",
+      "targetWidth": 1600,
+      "targetHeight": 500
+    },
+    {
+      "filename": "frontend/public/assets/generated/empty-measurements.dim_900x600.png",
+      "description": "Generated empty state illustration for measurements view.",
+      "targetWidth": 900,
+      "targetHeight": 600
+    }
+  ],
+  "existing_features": [
+    {
+      "id": "IF-1",
+      "title": "Responsive dashboard UI with multi-page navigation",
+      "synonyms": [
+        "Dashboard shell",
+        "App layout/navigation"
+      ],
+      "description": "Implements a responsive dashboard layout with navigation between Data Entry, Measurements, Trends, Risk, Alerts, and Methodology views, including consistent empty/loading/error states.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "IF-2",
+      "title": "Water quality measurement data entry with validation and persistence",
+      "synonyms": [
+        "Measurement form",
+        "CRUD measurements"
+      ],
+      "description": "Provides a measurement input form with validation for required fields (timestamp/date, location label, pH, turbidity, dissolved oxygen, temperature, nitrate, total coliform) and persists records; includes list, detail, and deletion flow.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "IF-3",
+      "title": "Deterministic WQI computation per measurement with UI documentation",
+      "synonyms": [
+        "WQI calculation",
+        "WQI per record"
+      ],
+      "description": "Computes and stores a Water Quality Index (WQI) value for each saved measurement using a deterministic formula; includes a methodology view describing the computation and inputs.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "IF-4",
+      "title": "WQI trends visualization with filters and summary statistics",
+      "synonyms": [
+        "Trends analytics",
+        "WQI line chart"
+      ],
+      "description": "Displays WQI over time via a line chart with filtering by location and date range, plus summary statistics (latest, average, min/max) for the selected range.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "IF-5",
+      "title": "Rule-based disease risk assessment with explanations",
+      "synonyms": [
+        "Risk assessment",
+        "Risk rules"
+      ],
+      "description": "Generates Low/Moderate/High disease risk levels from indicator rules (e.g., coliform, turbidity, nitrate, pH out-of-range) and provides an explanation of triggered rules; includes risk distribution and high-risk listings with filters.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "IF-6",
+      "title": "In-app alerts generation and Alerts center with acknowledgement",
+      "synonyms": [
+        "Notifications",
+        "Alerting"
+      ],
+      "description": "Generates in-app alerts when new (or re-evaluated) measurements cross WQI and/or disease risk thresholds; includes an Alerts center to view alerts, filter by unread/acknowledged status, and acknowledge alerts, plus an unread badge.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "IF-7",
+      "title": "Consistent environmental dashboard visual theme (non blue+purple primary)",
+      "synonyms": [
+        "UI theme",
+        "Styling system"
+      ],
+      "description": "Applies a consistent visual theme across all pages and states (colors, typography, spacing, component styling) suitable for environmental health monitoring dashboards and avoids a blue+purple primary palette.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "IF-8",
+      "title": "Generated static images included and rendered in UI",
+      "synonyms": [
+        "Static assets",
+        "Illustrations/icons"
+      ],
+      "description": "Adds generated static images under frontend/public/assets/generated and uses them in relevant UI contexts (e.g., dashboard/empty states).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-use-current-location-control-to-the-data-entry-form-that-when-clicked-requests-the-device-s-current-geolocation-via-the-browser-and-populates-the-location-input-with-the-coordinates-in-a-human-readable-format-e-g-12-345678-98-765432",
+      "title": "Add a \"Use current location\" control to the Data Entry form that, when clicked, requests the device's current geolocation via the browser and populates the \"Location\" input with the coordinates in a human-readable format (e.g., \"12.345678, -98.765432\").",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-i-info-icon-next-to-each-data-entry-field-label-location-date-time-ph-turbidity-dissolved-oxygen-nitrate-temperature-total-coliform-that-provides-brief-english-inline-help-explaining-what-the-field-means-tooltip-popover-or-accessible-equivalent",
+      "title": "Add an \"i\" info icon next to each Data Entry field label (Location, Date & Time, pH, Turbidity, Dissolved Oxygen, Nitrate, Temperature, Total Coliform) that provides brief, English inline help explaining what the field means (tooltip, popover, or accessible equivalent).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-11",
+      "summary": "Add basic configuration UI for alert thresholds and rule parameters (e.g., WQI threshold bands and indicator thresholds used for risk assessment), persisted in the backend and applied to future computations.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Add a \"Use current location\" button that captures device geolocation on click and populates the Data Entry location field.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Add an \"i\" info icon/help tooltip for each Data Entry field to explain what the entry means (field-level guidance).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Water Quality Monitoring Dashboard with WQI Trends, Disease Risk Assessment, and Alerts",
+  "clarification_mode": "pro",
+  "clarification_rounds": 0
+}

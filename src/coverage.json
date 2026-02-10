@@ -1,0 +1,53 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T05:25:15.915Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 2,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Add a \"Use current location\" control to the Data Entry form that, when clicked, requests the device's current geolocation via the browser and populates the \"Location\" input with the coordinates in a human-readable format (e.g., \"12.345678, -98.765432\").",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/measurements/MeasurementForm.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/measurements/MeasurementForm.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Add an \"i\" info icon next to each Data Entry field label (Location, Date & Time, pH, Turbidity, Dissolved Oxygen, Nitrate, Temperature, Total Coliform) that provides brief, English inline help explaining what the field means (tooltip, popover, or accessible equivalent).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/measurements/FieldInfoTooltip.tsx",
+          "frontend/src/components/measurements/MeasurementForm.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/measurements/FieldInfoTooltip.tsx",
+          "frontend/src/components/measurements/MeasurementForm.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/README.md",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/measurements/FieldInfoTooltip.tsx",
+    "frontend/src/components/measurements/MeasurementForm.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

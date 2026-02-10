@@ -1,0 +1,47 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Geolocation autofill and field-level info tooltips on Data Entry",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "summary": "Add a “Use current location” control on the Data Entry form to autofill the Location field using the browser Geolocation API with visible error handling.",
+      "acceptanceCriteria": [
+        "A user can click a \"Use current location\" button from the Data Entry form near the Location field.",
+        "On success, the Location input value is updated to a latitude/longitude string (at least 4 decimal places).",
+        "If the browser does not support geolocation, show a visible, English error message to the user (not only a console error).",
+        "If the user denies permission or the position request fails, show a visible, English error message to the user.",
+        "The feature does not require any backend changes; the stored location continues to be saved in the existing locationLabel string field."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/measurements/MeasurementForm.tsx",
+          "operation": "modify",
+          "description": "Add a “Use current location” button adjacent to the Location label/field that calls the browser’s built-in Geolocation API (navigator.geolocation) and populates the react-hook-form locationLabel value with a human-readable \"lat, lng\" string (>= 4 decimals). Include a small loading/disabled state while requesting location and render visible, English error text in the form when geolocation is unsupported, permission is denied, or the request fails. Ensure the existing submission still persists into the existing locationLabel string field without any backend changes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add accessible inline help (“i” icons) next to each Data Entry field label with parameter-specific English explanations consistent with the Methodology page.",
+      "acceptanceCriteria": [
+        "Each Data Entry label has a clearly visible info icon (\"i\") adjacent to the label text.",
+        "Interacting with the icon (hover and/or click; and keyboard focus) reveals an English explanation of what the field measures/represents.",
+        "The help text for each field is specific to that parameter (not generic), and is consistent with the terminology used in the existing Methodology page.",
+        "The info UI is accessible: icons are reachable via keyboard navigation and have an appropriate accessible name (e.g., aria-label)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/measurements/FieldInfoTooltip.tsx",
+          "operation": "create",
+          "description": "Create a small, reusable FieldInfoTooltip component that renders a compact “i” icon button next to labels and shows/hides brief inline help text via an accessible tooltip/popover pattern (supports keyboard focus and pointer interaction). Use and compose existing shadcn-ui primitives from frontend/src/components/ui where appropriate (do not edit the ui folder). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/measurements/MeasurementForm.tsx",
+          "operation": "modify",
+          "description": "Update each Data Entry label (Location, Date & Time, pH, Turbidity, Dissolved Oxygen, Nitrate, Temperature, Total Coliform) to include the new FieldInfoTooltip next to the label text. Provide parameter-specific English help copy aligned with Methodology page terminology (e.g., pH acidity/alkalinity; turbidity clarity in NTU; DO oxygen content in mg/L; nitrate nitrogen compound in mg/L; temperature in °C; total coliform bacterial count in CFU/100mL), plus appropriate explanations for Location and Date & Time. Ensure each icon is keyboard reachable and has an appropriate accessible name (e.g., aria-label) and that the help content is discoverable on focus/interaction. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

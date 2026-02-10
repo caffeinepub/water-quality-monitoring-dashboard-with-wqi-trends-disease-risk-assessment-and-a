@@ -1,0 +1,42 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-use-current-location-control-to-the-data-entry-form-that-when-clicked-requests-the-device-s-current-geolocation-via-the-browser-and-populates-the-location-input-with-the-coordinates-in-a-human-readable-format-e-g-12-345678-98-765432",
+      "featureTitle": "Add a \"Use current location\" control to the Data Entry form that, when clicked, requests the device's current geolocation via the browser and populates the \"Location\" input with the coordinates in a human-readable format (e.g., \"12.345678, -98.765432\").",
+      "files": [
+        "frontend/src/components/measurements/MeasurementForm.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-i-info-icon-next-to-each-data-entry-field-label-location-date-time-ph-turbidity-dissolved-oxygen-nitrate-temperature-total-coliform-that-provides-brief-english-inline-help-explaining-what-the-field-means-tooltip-popover-or-accessible-equivalent",
+      "featureTitle": "Add an \"i\" info icon next to each Data Entry field label (Location, Date & Time, pH, Turbidity, Dissolved Oxygen, Nitrate, Temperature, Total Coliform) that provides brief, English inline help explaining what the field means (tooltip, popover, or accessible equivalent).",
+      "files": [
+        "frontend/src/components/measurements/FieldInfoTooltip.tsx",
+        "frontend/src/components/measurements/MeasurementForm.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

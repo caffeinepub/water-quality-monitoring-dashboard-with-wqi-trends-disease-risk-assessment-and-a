@@ -1,0 +1,60 @@
+{
+  "kind": "build_request",
+  "title": "Add geolocation autofill button and field-level info tooltips on Data Entry",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "text": "Add a \"Use current location\" control to the Data Entry form that, when clicked, requests the device's current geolocation via the browser and populates the \"Location\" input with the coordinates in a human-readable format (e.g., \"12.345678, -98.765432\").",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "yes and this time can we have a location button that on click takes your current location"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A user can click a \"Use current location\" button from the Data Entry form near the Location field.",
+        "On success, the Location input value is updated to a latitude/longitude string (at least 4 decimal places).",
+        "If the browser does not support geolocation, show a visible, English error message to the user (not only a console error).",
+        "If the user denies permission or the position request fails, show a visible, English error message to the user.",
+        "The feature does not require any backend changes; the stored location continues to be saved in the existing locationLabel string field."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Add an \"i\" info icon next to each Data Entry field label (Location, Date & Time, pH, Turbidity, Dissolved Oxygen, Nitrate, Temperature, Total Coliform) that provides brief, English inline help explaining what the field means (tooltip, popover, or accessible equivalent).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "and in data entry page each data entry have a \"i\" icon just to help know what that entry means"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each Data Entry label has a clearly visible info icon (\"i\") adjacent to the label text.",
+        "Interacting with the icon (hover and/or click; and keyboard focus) reveals an English explanation of what the field measures/represents.",
+        "The help text for each field is specific to that parameter (not generic), and is consistent with the terminology used in the existing Methodology page.",
+        "The info UI is accessible: icons are reachable via keyboard navigation and have an appropriate accessible name (e.g., aria-label)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend immutable paths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui (compose existing UI components instead).",
+    "Use the browser's built-in Geolocation API (navigator.geolocation) only; do not integrate maps/GPS/location third-party services.",
+    "Use English for all user-facing strings added by these changes."
+  ],
+  "nonGoals": [
+    "Reverse-geocoding coordinates into place names/addresses.",
+    "Persisting separate latitude/longitude fields in the backend schema.",
+    "Adding location-based search, maps, or geofencing features."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

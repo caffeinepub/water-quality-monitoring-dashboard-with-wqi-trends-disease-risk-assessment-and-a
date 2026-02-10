@@ -1,0 +1,41 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T05:25:15.912Z",
+  "summary": "The diff adds a reusable tooltip-based info icon component and introduces geolocation autofill logic in the MeasurementForm. However, due to truncation, it is not verifiable that geolocation errors are displayed visibly in the UI, that the \"Use current location\" control is actually rendered near the Location field, or that info icons/tooltips were added for every required Data Entry label (only Location is shown in the provided snippet).",
+  "missing_requirements": [
+    {
+      "id": "REQ-10",
+      "requirement": "Show a visible, English error message to the user when geolocation is unsupported, permission is denied, or the position request fails (not only a console error).",
+      "reason": "MeasurementForm.tsx defines locationError state and sets English error strings in error cases, but the provided truncated diff does not show any JSX that renders locationError visibly to the user.",
+      "evidence": [
+        "frontend/src/components/measurements/MeasurementForm.tsx"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "Add a \"Use current location\" control near the Location field that a user can click to request geolocation and populate the Location input.",
+      "reason": "The geolocation handler (handleUseCurrentLocation) exists, but the truncated snippet does not include the Location input area where the button/control would be rendered, so the presence/placement of the clickable control cannot be confirmed from the diff excerpt.",
+      "evidence": [
+        "frontend/src/components/measurements/MeasurementForm.tsx"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Add an \"i\" info icon next to each Data Entry field label (Location, Date & Time, pH, Turbidity, Dissolved Oxygen, Nitrate, Temperature, Total Coliform) that reveals specific help text and is accessible via keyboard with an appropriate accessible name.",
+      "reason": "A FieldInfoTooltip component with an aria-label is added and it is used for the Location label in the visible snippet, but the truncated MeasurementForm excerpt does not show the other required labels, so it cannot be verified that every listed field has the icon and field-specific help.",
+      "evidence": [
+        "frontend/src/components/measurements/FieldInfoTooltip.tsx",
+        "frontend/src/components/measurements/MeasurementForm.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.64,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/measurements/FieldInfoTooltip.tsx",
+    "frontend/src/components/measurements/MeasurementForm.tsx",
+    "project_state.json"
+  ]
+}

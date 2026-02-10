@@ -1,2 +1,3 @@
-# water-quality-monitoring-dashboard-with-wqi-trends-disease-risk-assessment-and-a
-Exported from Caffeine project: Water Quality Monitoring Dashboard with WQI Trends, Disease Risk Assessment, and Alerts
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`
